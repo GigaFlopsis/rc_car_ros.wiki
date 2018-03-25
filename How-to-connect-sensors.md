@@ -1,4 +1,4 @@
-## Connecting RC motor and servo to RPI
+## Сonnection RC motor and servo to RPI
 ![](https://raw.githubusercontent.com/GigaFlopsis/rc_car_ros/master/Resourse/coonect%20car.png)
 
 As you can see the Raspberry PI and the servo is connected to different power converters. Embedded in ESC of BEC provides an average 2A,  that is sufficient to power only the Servo.
@@ -38,3 +38,13 @@ Now we can quickly install the necessary tools:
 ```
 sudo apt-get install i2c-tools python-smbus
 ```
+
+## Сonnection Rplidar A2 to Rpi
+Just connect via usb -> uart converter to a free **usb port**.
+
+For further configuration, use [this instruction](https://github.com/robopeak/rplidar_ros/wiki)
+
+![](http://image.dfrobot.com/image/cache//data/DFR0445/Update060217/45%E5%BA%A6900x600-450x300.jpg)
+
+***
+## [HOME](https://github.com/GigaFlopsis/rc_car_ros/wiki)
