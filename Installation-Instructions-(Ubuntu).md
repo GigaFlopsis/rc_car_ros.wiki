@@ -4,7 +4,7 @@ To install this package with [ROS Kinetic](http://wiki.ros.org/kinetic/Installat
 
 ```
 sudo apt-get install python-wstool python-catkin-tools ros-indigo-cmake-modules libyaml-cpp-dev
-sudo apt-get install ros-kinetic-hector-slam ros-kinetic-map-server ros-kinetic-map-amcl ros-kinetic-map-amcl ros-kinetic-rplidar-ros  ros-kinetic-laser-scan-matcher
+sudo apt-get install ros-kinetic-hector-slam ros-kinetic-map-server ros-kinetic-map-amcl ros-kinetic-map-amcl ros-kinetic-rplidar-ros  ros-kinetic-laser-scan-matcher ros-kinetic-move-base ros-kinetic-costmap-2d
 ```
 
 **2. Install pigiod lib** [for this instruction](http://abyz.me.uk/rpi/pigpio/download.html)<br/>
