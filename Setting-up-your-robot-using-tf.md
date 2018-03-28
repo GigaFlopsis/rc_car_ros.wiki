@@ -23,3 +23,7 @@ There are 2 correct tree options:<br/>
 
 2. When you launch **move_base** (*rc_bringup/launch/navigation.launch*):<br/>
 [[http://i68.tinypic.com/mii61j.png]]
+
+
+***
+## [HOME](https://github.com/GigaFlopsis/rc_car_ros/wiki)
