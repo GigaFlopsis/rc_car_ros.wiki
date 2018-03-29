@@ -18,10 +18,10 @@ You can look tf trees if you run [rqt_tf_tree](http://wiki.ros.org/rqt_tf_tree)
 rqt_tf_tree
 ```
 There are 2 correct tree options:<br/>
-1. When you create a map using **hector_slam** (*rc_bringup/launch/mapping_default.launch*):<br/>
+1. When you create a map using **hector_slam** (*rc_bringup/launch/create_map.launch*):<br/>
 [[http://i63.tinypic.com/4g66c2.png]]
 
-2. When you launch **move_base** (*rc_bringup/launch/navigation.launch*):<br/>
+2. When you launch **Navigation of a known map** (*rc_bringup/launch/bringup.launch*):<br/>
 [[http://i68.tinypic.com/mii61j.png]]
 
 
