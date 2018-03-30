@@ -1,5 +1,5 @@
 ## Сonnection RC motor and servo to RPI
-![](https://raw.githubusercontent.com/GigaFlopsis/rc_car_ros/master/Resourse/coonect%20car.png)
+![](https://i.imgur.com/01QlUM6.png)
 
 As you can see the Raspberry PI and the servo is connected to different power converters. Embedded in ESC of BEC provides an average 2A,  that is sufficient to power only the Servo.
 An additional source > 3A 5V is required to power the RPi.
