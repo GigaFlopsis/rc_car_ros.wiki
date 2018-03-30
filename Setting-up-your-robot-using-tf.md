@@ -23,7 +23,3 @@ There are 2 correct tree options:<br/>
 
 2. When you launch **Navigation of a known map** (*rc_bringup/launch/bringup.launch*):<br/>
 [[http://i68.tinypic.com/mii61j.png]]
-
-
-***
-## [HOME](https://github.com/GigaFlopsis/rc_car_ros/wiki)
