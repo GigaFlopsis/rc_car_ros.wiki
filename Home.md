@@ -1,6 +1,6 @@
 # Instruction
 
-![](https://raw.githubusercontent.com/GigaFlopsis/rc_car_ros/master/Resourse/car.png)
+![image](https://preview.ibb.co/mCggs7/car.png)<br/>
 
 **Content:**<br/>
 [1. Installation Instructions (Ubuntu)](https://github.com/GigaFlopsis/rc_car_ros/wiki/Installation-Instructions-(Ubuntu))<br/>
@@ -9,7 +9,7 @@
 [4. How to remote control](https://github.com/GigaFlopsis/rc_car_ros/wiki/How-to-remote-control)<br/>
 [5. Setting TF](https://github.com/GigaFlopsis/rc_car_ros/wiki/Setting-up-your-robot-using-tf)<br/>
 [6. Created map by using hector_slam](https://github.com/GigaFlopsis/rc_car_ros/wiki/Created-map-by-using-hector_slam)<br/>
-[7.1 Autonomous Navigation by using move_base]()<br/>
+[7.1 Autonomous Navigation by using move_base](https://github.com/GigaFlopsis/rc_car_ros/wiki/Autonomous-Navigation-by-using-move_base)<br/>
 [7.2 Autonomous Navigation by using teb_planner]()<br/>
 
 ---
