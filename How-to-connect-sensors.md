@@ -44,5 +44,3 @@ For further configuration, use [this instruction](https://github.com/robopeak/rp
 
 ![](http://image.dfrobot.com/image/cache//data/DFR0445/Update060217/45%E5%BA%A6900x600-450x300.jpg)
 
-***
-## [HOME](https://github.com/GigaFlopsis/rc_car_ros/wiki)
