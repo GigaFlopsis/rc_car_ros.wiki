@@ -7,3 +7,4 @@
 [6. Created map by using hector_slam](https://github.com/GigaFlopsis/rc_car_ros/wiki/Created-map-by-using-hector_slam)<br/>
 [7.1 Autonomous Navigation by using move_base](https://github.com/GigaFlopsis/rc_car_ros/wiki/Autonomous-Navigation-by-using-move_base)<br/>
 [7.2 Autonomous Navigation by using teb_planner]()<br/>
+[8. Setup opencv+aruco localisation](https://github.com/GigaFlopsis/rc_car_ros/wiki/Opencv-aruco-localisation)<br/>
