@@ -1,11 +1,11 @@
-## 1. Install Opencv
+## 1. Install dependents
+
+## 2. Install Opencv
 
 
-## 2. Calibrate on opencv
+## 3. Calibrate on opencv
 
 
-## 3. Set up aruco
+## 4. Set up aruco
 
-
-
-## 4. Test run
+## 5. Test run
