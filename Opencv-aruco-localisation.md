@@ -72,8 +72,8 @@ Adjust **image_width** , **image_height** and **pixel_format**. I found for myse
 	 </node>
    </launch>`
    ```
-12. Aruco_eye_ros also need package for work [vision_opencv](https://github.com/ros-perception/vision_opencv)
-[aruco_eye_ros](https://github.com/joselusl/aruco_eye) compile ros package and then change topics in 
+12. Aruco_eye_ros also need package for work [vision_opencv](https://github.com/ros-perception/vision_opencv).
+[Aruco_eye_ros](https://github.com/joselusl/aruco_eye) compile ros package and then change topics in 
    launch file **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch** and **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch** with topics provided by 
    usb_cam (**usb_cam/launch/usb_cam-test.launch**)  in short set **arg name="camera_info_topic_name" default="/usb_cam/camera_info"** and **arg name="image_topic_name" default="/usb_cam/image_raw"**. Add path to calibration file in both 
    launch files **(camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml)**. 
