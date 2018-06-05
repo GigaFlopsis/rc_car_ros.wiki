@@ -38,7 +38,7 @@ sudo make install
 
 ## 3. Calibrate on opencv
    
-5. cd bin
+5. cd bin  #step goes in **build** folder
 6. copy file cpp-tutorial-camera_calibration in opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration
 7. in folder opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration create file default.xml and fill it up with https://github.com/AhmedSamara/OpenCV-camera-calibration/blob/master/default.xml  
 8. adjust parameters of the chessboard in default.xml and numbers of snapshots
@@ -60,7 +60,7 @@ sudo make install
 	   <param name="video_device" value="/dev/video0" />
 	   <param name="image_width" value="1280" />
 	   <param name="image_height" value="720" />
-	   <param name="pixel_format" value="yuyv" />
+	   <param name="pixel_format" value="yuyv" />    #here you can change pixel format on mjpeg,uyvy. Most fastest is mjpeg
 	   <param name="camera_frame_id" value="usb_cam" />
 	   <param name="io_method" value="mmap"/>
 	 </node>
@@ -78,9 +78,9 @@ sudo make install
      
 **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch**
     
-    ```
-    <!-- Launcher: aruco_eye_ros -->
-    <launch>
+```
+<!-- Launcher: aruco_eye_ros -->
+<launch>
 	
 	<arg name="aruco_eye_ros_node_name" 	default="aruco_eye_ros_node" />
 
@@ -112,13 +112,13 @@ sudo make install
 
 	</node>
 
-    </launch>
-    ```
+</launch>
+```
 **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch**
      
-    ```
-    <!-- Launcher: aruco_eye_ros_display -->
-    <launch>
+```
+<!-- Launcher: aruco_eye_ros_display -->
+<launch>
 	
 	<arg name="aruco_eye_ros_display_node_name" 	default="aruco_eye_ros_display_node" />
 
@@ -152,8 +152,8 @@ sudo make install
 
 	</node>
 
-    </launch>
-    ```
+</launch>
+```
 
    Markers themselves located here :
    aruco_eye-master\aruco_lib\resources\ArucoMarkers\images
