@@ -58,8 +58,8 @@ sudo make install
 <launch>
 	 <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen" >
 	   <param name="video_device" value="/dev/video0" />
-	   <param name="image_width" value="1280" />
-	   <param name="image_height" value="720" />
+	   <param name="image_width" value="1280" />     #change on using resolution from step (2.3)
+	   <param name="image_height" value="720" />     #change on using resolution from step (2.3)
 	   <param name="pixel_format" value="yuyv" />    #here you can change pixel format on mjpeg,uyvy. Most fastest is mjpeg
 	   <param name="camera_frame_id" value="usb_cam" />
 	   <param name="io_method" value="mmap"/>
@@ -87,13 +87,13 @@ sudo make install
   <arg name="aruco_list_file" default="$(find aruco_eye_ros)/config/arUcoList.xml"/>
 
   <!-- <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/camera.yml"/> -->
-  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>
-  <arg name="camera_info_topic_name" default="/usb_cam/camera_info"/>
+  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>    #path to calibration file
+  <arg name="camera_info_topic_name" default="/usb_cam/camera_info"/>    #change previous topic on this, because this one wasn`t even remaped because it is default setting of usb_cam (4.11)
 
   <arg name="aruco_detector_frame_name" default="aruco_detector"/>
   <arg name="aruco_marker_child_base_name" default="aruco_marker_"/>
 
-  <arg name="image_topic_name" 	default="/usb_cam/image_raw" />
+  <arg name="image_topic_name" 	default="/usb_cam/image_raw" />           #change on topics from step (4.11)
   <arg name="aruco_list_topic_name" 	default="aruco_eye/aruco_observation" />
 
 
@@ -163,7 +163,7 @@ sudo make install
 ## 5. Test run
 13. 
 ```
-roslaunch usb_cam usb_cam-test.launch
-roslaunch aruco_eye_ros aruco_eye_ros_detector.launch
-roslaunch aruco_eye_ros aruco_eye_ros_display.launch
+roslaunch usb_cam usb_cam-test.launch                 # Launches usb_cam topics
+roslaunch aruco_eye_ros aruco_eye_ros_detector.launch # Launches aruco_detectors topics and publish pose of makers in topics
+roslaunch aruco_eye_ros aruco_eye_ros_display.launch  # Launches graphical visualization for coordinate frames in window
 ```
