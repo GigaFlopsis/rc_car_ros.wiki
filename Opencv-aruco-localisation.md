@@ -70,7 +70,7 @@ sudo make install
 	 </node>
    </launch>`
    ```
-12. aruco_eye_ros https://github.com/joselusl/aruco_eye compile ros package and then change topics in 
+12. [aruco_eye_ros](https://github.com/joselusl/aruco_eye) compile ros package and then change topics in 
    launch file aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch and aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch with topics provided by 
    usb_cam (usb_cam/launch/usb_cam-test.launch),  and then add path to calibration file in both 
    launch files (camera_calibration_file" default="$(find aruco_eye_ros)/config/ out_camera_data.xml). 
