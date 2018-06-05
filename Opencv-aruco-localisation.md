@@ -9,34 +9,33 @@
     sudo apt-get install libatlas-base-dev gfortran
     sudo apt-get install python2.7-dev python3.5-dev
 ## 2. Install Opencv
-    1)https://opencv.org/releases.html opencv download from here
-    2)unzip opencv*.zip (* means version of opencv)
-    3)cd opencv*/samples/cpp/tutorial_code/calib3d/camera_calibration
-    4)add in camera_calibration.cpp two strings after view0.copyTo(result); to configure camera resolution for example 
-    1280x720 :
-        Mat nextImage()
-        {
-            Mat result;
-            if( inputCapture.isOpened() )
-            {
-                Mat view0;
-                inputCapture >> view0;
-                view0.copyTo(result);
-	     inputCapture.set(CAP_PROP_FRAME_WIDTH, 1280);
-	     inputCapture.set(CAP_PROP_FRAME_HEIGHT, 720); 
-    5)cd ~/opencv-*
-    4)mkdir build
-    5)cd build
-    6)make
-    7)sudo make install
 
+1. Downloan the last version Opencv from [here](https://opencv.org/releases.html)
+
+2. Unpack opencv*.zip (* means version of opencv)
+
+3. Edit configure camera resolution cam. 
+```
+cd opencv*/samples/cpp/tutorial_code/calib3d/camera_calibration    
+```
+To do this, add in **camera_calibration.cpp **two strings after view0.copyTo(result) 
+
+after **171 line** for 1280x720:
+```
+inputCapture.set(CAP_PROP_FRAME_WIDTH, 1280);
+inputCapture.set(CAP_PROP_FRAME_HEIGHT, 720); 
+```
+4. Compile opencv
+```
+cd ~/opencv-*
+mkdir build
+cd build
+make
+sudo make install
+```
 
 ## 3. Calibrate on opencv
-    5)cd ~/opencv-*
-    4)mkdir build
-    5)cd build
-    6)make
-    7)sudo make install
+   
     8)cd bin
     9)copy file cpp-tutorial-camera_calibration in opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration
     10)in folder opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration create file default.xml and fill it up with https://github.com/AhmedSamara/OpenCV-camera-calibration/blob/master/default.xml  
