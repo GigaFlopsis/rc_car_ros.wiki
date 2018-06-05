@@ -1,13 +1,15 @@
 ## 1. Install dependencies
-    sudo apt-get update
-    sudo apt-get upgrade
-    sudo apt-get install build-essential cmake pkg-config
-    sudo apt-get install libjpeg8-dev libtiff5-dev libjasper-dev libpng12-dev
-    sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
-    sudo apt-get install libxvidcore-dev libx264-dev
-    sudo apt-get install libgtk-3-dev
-    sudo apt-get install libatlas-base-dev gfortran
-    sudo apt-get install python2.7-dev python3.5-dev
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install build-essential cmake pkg-config
+sudo apt-get install libjpeg8-dev libtiff5-dev libjasper-dev libpng12-dev
+sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
+sudo apt-get install libxvidcore-dev libx264-dev
+sudo apt-get install libgtk-3-dev
+sudo apt-get install libatlas-base-dev gfortran
+sudo apt-get install python2.7-dev python3.5-dev
+```
 ## 2. Install Opencv
 
 1. Downloan the last version Opencv from [here](https://opencv.org/releases.html)
@@ -36,23 +38,24 @@ sudo make install
 
 ## 3. Calibrate on opencv
    
-    8)cd bin
-    9)copy file cpp-tutorial-camera_calibration in opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration
-    10)in folder opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration create file default.xml and fill it up with https://github.com/AhmedSamara/OpenCV-camera-calibration/blob/master/default.xml  
-    11)adjust parameters of the chessboard in default.xml and numbers of snapshots
+5. cd bin
+6. copy file cpp-tutorial-camera_calibration in opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration
+7. in folder opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration create file default.xml and fill it up with https://github.com/AhmedSamara/OpenCV-camera-calibration/blob/master/default.xml  
+8. adjust parameters of the chessboard in default.xml and numbers of snapshots
 
 [![IMAGE ALT TEXT](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYGJjHmasK7pOftszsZIqGeclcrDe6l0V-lceH2bFK3JHBGbZT)](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration?action=AttachFile&do=get&target=check-108.pdf "Calibration board")
 
     
    << for example w=7  h=6>>
 
-     12)./cpp-tutorial-camera_calibration press "g" for calibration
-     13)here you`ll get out_camera_data.yml for aruco_eye_ros
+9. ./cpp-tutorial-camera_calibration press "g" for calibration
+10. here you`ll get out_camera_data.yml for aruco_eye_ros
 
 
 ## 4. Set up aruco
-    14)apt-get install ros-kinetic-usb-cam - package for usb camera,to change resolution open usb_cam-test.launch:
-  `<launch>
+11. apt-get install ros-kinetic-usb-cam - package for usb camera,to change resolution open usb_cam-test.launch:
+  ```
+<launch>
 	 <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen" >
 	   <param name="video_device" value="/dev/video0" />
 	   <param name="image_width" value="1280" />
@@ -66,17 +69,91 @@ sudo make install
 	   <param name="autosize" value="true" />
 	 </node>
    </launch>`
-
-   15)aruco_eye_ros https://github.com/joselusl/aruco_eye compile ros package and then change topics in 
+   ```
+12.aruco_eye_ros https://github.com/joselusl/aruco_eye compile ros package and then change topics in 
    launch file aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch and aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch with topics provided by 
    usb_cam (usb_cam/launch/usb_cam-test.launch),  and then add path to calibration file in both 
    launch files (camera_calibration_file" default="$(find aruco_eye_ros)/config/ out_camera_data.xml). 
     It would be like this:
      
-     aruco_eye_ros_detector.launch
+**aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch**
+    
+    ```
+    <!-- Launcher: aruco_eye_ros -->
+    <launch>
+	
+	<arg name="aruco_eye_ros_node_name" 	default="aruco_eye_ros_node" />
+
+  <arg name="aruco_list_file" default="$(find aruco_eye_ros)/config/arUcoList.xml"/>
+
+  <!-- <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/camera.yml"/> -->
+  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>
+  <arg name="camera_info_topic_name" default="/usb_cam/camera_info"/>
+
+  <arg name="aruco_detector_frame_name" default="aruco_detector"/>
+  <arg name="aruco_marker_child_base_name" default="aruco_marker_"/>
+
+  <arg name="image_topic_name" 	default="/usb_cam/image_raw" />
+  <arg name="aruco_list_topic_name" 	default="aruco_eye/aruco_observation" />
+
+
+	<node name="$(arg aruco_eye_ros_node_name)" pkg="aruco_eye_ros" type="aruco_eye_ros_detector" output="screen">
+
+    <param name="aruco_list_file" value="$(arg aruco_list_file)" type="string"/>
+
+    <param name="camera_calibration_file" value="$(arg camera_calibration_file)" type="string"/>
+    <param name="camera_info_topic_name" value="$(arg camera_info_topic_name)" type="string"/>
+
+    <param name="aruco_detector_frame_name" value="$(arg aruco_detector_frame_name)" type="string"/>
+    <param name="aruco_marker_child_base_name" value="$(arg aruco_marker_child_base_name)" type="string"/>
+
+    <param name="image_topic_name" value="$(arg image_topic_name)" type="string"/>
+    <param name="aruco_list_topic_name" value="$(arg aruco_list_topic_name)" type="string"/>
+
+	</node>
+
+    </launch>
+    ```
+**aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch**
      
-     aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch
- 
+    ```
+    <!-- Launcher: aruco_eye_ros_display -->
+    <launch>
+	
+	<arg name="aruco_eye_ros_display_node_name" 	default="aruco_eye_ros_display_node" />
+
+  <arg name="flag_display_output_image" default="True"/>
+  <arg name="display_output_image_window_name" default="arUco_display_window"/>
+
+  <arg name="display_output_image_service_name" default="aruco_eye/enable_display_output_image"/>
+
+  <!-- <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/camera.yml"/> -->
+  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>
+  <arg name="camera_info_topic_name" default="usb_camera/camera_info"/>
+
+  <arg name="image_topic_name" 	default="usb_cam/image_raw" />
+  <arg name="output_image_topic_name" 	default="aruco_eye/aruco_observation_image/image_raw" />
+  <arg name="aruco_list_topic_name" 	default="aruco_eye/aruco_observation" />
+
+
+	<node name="$(arg aruco_eye_ros_display_node_name)" pkg="aruco_eye_ros" type="aruco_eye_ros_display" output="screen">
+
+    <param name="display_output_image_window_name" value="$(arg display_output_image_window_name)" type="string"/>    
+    <param name="flag_display_output_image" value="$(arg flag_display_output_image)" type="Boolean"/>
+
+    <param name="display_output_image_service_name" value="$(arg display_output_image_service_name)" type="string"/>  
+
+    <param name="camera_calibration_file" value="$(arg camera_calibration_file)" type="string"/>
+    <param name="camera_info_topic_name" value="$(arg camera_info_topic_name)" type="string"/>
+
+    <param name="image_topic_name" value="$(arg image_topic_name)" type="string"/>
+    <param name="output_image_topic_name" value="$(arg output_image_topic_name)" type="string"/>
+    <param name="aruco_list_topic_name" value="$(arg aruco_list_topic_name)" type="string"/>
+
+	</node>
+
+    </launch>
+    ```
 
    Markers themselves located here :
    aruco_eye-master\aruco_lib\resources\ArucoMarkers\images
@@ -84,6 +161,9 @@ sudo make install
 
 
 ## 5. Test run
-        16)roslaunch usb_cam usb_cam-test.launch
-           roslaunch aruco_eye_ros aruco_eye_ros_detector.launch
-           roslaunch aruco_eye_ros aruco_eye_ros_display.launch
+13. 
+```
+roslaunch usb_cam usb_cam-test.launch
+roslaunch aruco_eye_ros aruco_eye_ros_detector.launch
+roslaunch aruco_eye_ros aruco_eye_ros_display.launch
+```
