@@ -159,8 +159,8 @@ Adjust **image_width** , **image_height** and **pixel_format**. I found for myse
 ```
 
    Markers themselves located here :
-   aruco_eye-master\aruco_lib\resources\ArucoMarkers\images
-    In file aruco_eye/aruco_eye_ros/config/arUcoList.xml adjust size of markers in meters. 
+   **aruco_eye-master\aruco_lib\resources\ArucoMarkers\images**
+    In file **aruco_eye/aruco_eye_ros/config/arUcoList.xml** adjust size of markers in meters. 
 
 
 ## 5. Test run
