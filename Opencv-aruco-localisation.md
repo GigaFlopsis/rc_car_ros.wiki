@@ -39,7 +39,7 @@ sudo make install
 ## 3. Calibrate on opencv
    
 5. cd bin  #step goes in **build** folder
-6. copy file cpp-tutorial-camera_calibration in opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration
+6. copy file **cpp-tutorial-camera_calibration** in **opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration**
 7. in folder **opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration** create file **default.xml** and fill it up with https://github.com/AhmedSamara/OpenCV-camera-calibration/blob/master/default.xml  
 8. adjust parameters of the chessboard in **default.xml** and numbers of snapshots
 
