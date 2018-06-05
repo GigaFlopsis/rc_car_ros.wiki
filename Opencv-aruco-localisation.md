@@ -40,8 +40,8 @@ sudo make install
    
 5. cd bin  #step goes in **build** folder
 6. copy file cpp-tutorial-camera_calibration in opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration
-7. in folder opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration create file default.xml and fill it up with https://github.com/AhmedSamara/OpenCV-camera-calibration/blob/master/default.xml  
-8. adjust parameters of the chessboard in default.xml and numbers of snapshots
+7. in folder **opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration** create file **default.xml** and fill it up with https://github.com/AhmedSamara/OpenCV-camera-calibration/blob/master/default.xml  
+8. adjust parameters of the chessboard in **default.xml** and numbers of snapshots
 
 [![IMAGE ALT TEXT](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYGJjHmasK7pOftszsZIqGeclcrDe6l0V-lceH2bFK3JHBGbZT)](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration?action=AttachFile&do=get&target=check-108.pdf "Calibration board")
 
@@ -49,7 +49,7 @@ sudo make install
    << for example w=7  h=6>>
 
 9. ./cpp-tutorial-camera_calibration press "g" for calibration
-10. here you`ll get out_camera_data.yml for aruco_eye_ros
+10. here you`ll get **out_camera_data.yml** for aruco_eye_ros
 
 
 ## 4. Set up aruco
