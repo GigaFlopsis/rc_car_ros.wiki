@@ -20,7 +20,7 @@ sudo apt-get install python2.7-dev python3.5-dev
 ```
 cd opencv*/samples/cpp/tutorial_code/calib3d/camera_calibration    
 ```
-To do this, add in **camera_calibration.cpp **two strings after view0.copyTo(result) 
+To do this, add in **camera_calibration.cpp** two strings after view0.copyTo(result) 
 
 after **171 line** for 1280x720:
 ```
