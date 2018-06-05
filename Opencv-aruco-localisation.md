@@ -161,7 +161,7 @@ sudo make install
 
 
 ## 5. Test run
-13. 
+13. Now open three terminals and launch in this sequence
 ```
 roslaunch usb_cam usb_cam-test.launch                 # Launches usb_cam topics
 roslaunch aruco_eye_ros aruco_eye_ros_detector.launch # Launches aruco_detectors topics and publish pose of makers in topics
