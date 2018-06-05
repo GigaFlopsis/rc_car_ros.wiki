@@ -131,10 +131,10 @@ Adjust **image_width** , **image_height** and **pixel_format**. I found for myse
   <arg name="display_output_image_service_name" default="aruco_eye/enable_display_output_image"/>
 
   <!-- <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/camera.yml"/> -->
-  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>  #path to calibration file
-  <arg name="camera_info_topic_name" default="usb_camera/camera_info"/>                             #change previous topic on this, because this one wasn`t even remaped because it`s default setting of usb_cam (4.11)
+  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>  
+  <arg name="camera_info_topic_name" default="usb_camera/camera_info"/>                             
 
-  <arg name="image_topic_name" 	default="usb_cam/image_raw" />                                      #change on topics from step (4.11)
+  <arg name="image_topic_name" 	default="usb_cam/image_raw" />                                      from step (4.11)
   <arg name="output_image_topic_name" 	default="aruco_eye/aruco_observation_image/image_raw" />
   <arg name="aruco_list_topic_name" 	default="aruco_eye/aruco_observation" />
 
