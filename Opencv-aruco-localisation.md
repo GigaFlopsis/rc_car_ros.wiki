@@ -54,13 +54,15 @@ sudo make install
 
 ## 4. Set up aruco
 11. apt-get install ros-kinetic-usb-cam - package for usb camera,to change resolution open usb_cam-test.launch:
-  ```
+Adjust **image_width** , **image_height** and **pixel_format**. I found for myself that **mjpeg** fastest format
+
+ ```
 <launch>
 	 <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen" >
 	   <param name="video_device" value="/dev/video0" />
-	   <param name="image_width" value="1280" />     #change on using resolution from step (2.3)
-	   <param name="image_height" value="720" />     #change on using resolution from step (2.3)
-	   <param name="pixel_format" value="yuyv" />    #here you can change pixel format on mjpeg,uyvy. Most fastest is mjpeg
+	   <param name="image_width" value="1280" />     
+	   <param name="image_height" value="720" />     
+	   <param name="pixel_format" value="yuyv" />  
 	   <param name="camera_frame_id" value="usb_cam" />
 	   <param name="io_method" value="mmap"/>
 	 </node>
