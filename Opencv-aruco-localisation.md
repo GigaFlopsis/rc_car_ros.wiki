@@ -74,8 +74,9 @@ Adjust **image_width** , **image_height** and **pixel_format**. I found for myse
    ```
 12. [aruco_eye_ros](https://github.com/joselusl/aruco_eye) compile ros package and then change topics in 
    launch file aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch and aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch with topics provided by 
-   usb_cam (usb_cam/launch/usb_cam-test.launch),  and then add path to calibration file in both 
-   launch files (camera_calibration_file" default="$(find aruco_eye_ros)/config/ out_camera_data.xml). 
+   usb_cam (usb_cam/launch/usb_cam-test.launch)  in short set <arg name="camera_info_topic_name" default="/usb_cam/camera_info"/> and <arg name="image_topic_name" 	default="/usb_cam/image_raw" />  .  Add path to calibration file in both 
+   launch files (camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml). 
+ 
     It would be like this:
      
 **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch**
@@ -89,8 +90,8 @@ Adjust **image_width** , **image_height** and **pixel_format**. I found for myse
   <arg name="aruco_list_file" default="$(find aruco_eye_ros)/config/arUcoList.xml"/>
 
   <!-- <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/camera.yml"/> -->
-  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>  #path to calibration file
-  <arg name="camera_info_topic_name" default="/usb_cam/camera_info"/>                               #change previous topic on this, because this one wasn`t even remaped because it is default setting of usb_cam (4.11)
+  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>  
+  <arg name="camera_info_topic_name" default="/usb_cam/camera_info"/>                              
 
   <arg name="aruco_detector_frame_name" default="aruco_detector"/>
   <arg name="aruco_marker_child_base_name" default="aruco_marker_"/>
