@@ -40,7 +40,9 @@ sudo make install
     9)copy file cpp-tutorial-camera_calibration in opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration
     10)in folder opencv-*/samples/cpp/tutorial_code/calib3d/camera_calibration create file default.xml and fill it up with https://github.com/AhmedSamara/OpenCV-camera-calibration/blob/master/default.xml  
     11)adjust parameters of the chessboard in default.xml and numbers of snapshots
-  ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYGJjHmasK7pOftszsZIqGeclcrDe6l0V-lceH2bFK3JHBGbZT)
+
+[![IMAGE ALT TEXT](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYGJjHmasK7pOftszsZIqGeclcrDe6l0V-lceH2bFK3JHBGbZT)](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration?action=AttachFile&do=get&target=check-108.pdf "Calibration board")
+
     
    << for example w=7  h=6>>
 
