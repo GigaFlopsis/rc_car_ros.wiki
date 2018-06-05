@@ -93,7 +93,7 @@ sudo make install
   <arg name="aruco_detector_frame_name" default="aruco_detector"/>
   <arg name="aruco_marker_child_base_name" default="aruco_marker_"/>
 
-  <arg name="image_topic_name" 	default="/usb_cam/image_raw" />                                      #change on topics from step (4.11)
+  <arg name="image_topic_name" 	default="/usb_cam/image_raw" />                                     #change on topics from step (4.11)
   <arg name="aruco_list_topic_name" 	default="aruco_eye/aruco_observation" />
 
 
