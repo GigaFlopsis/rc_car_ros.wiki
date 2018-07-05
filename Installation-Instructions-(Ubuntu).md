@@ -3,9 +3,9 @@ To install this package with [ROS Kinetic](http://wiki.ros.org/kinetic/Installat
 **1. Install additional system dependencies:**
 
 ```
-sudo apt-get install python-wstool python-catkin-tools ros-kinetic-cmake-modules libyaml-cpp-dev
-sudo apt-get install ros-kinetic-hector-slam ros-kinetic-map-server ros-kinetic-amcl ros-kinetic-rplidar-ros  ros-kinetic-laser-scan-matcher ros-kinetic-move-base ros-kinetic-costmap-2d ros-kinetic-dwa-local-planner ros-kinetic-global-planner ros-kinetic-teb-local-planner ros-kinetic-ackermann-msgs ros-kinetic-usb-cam ros-kinetic-mavros* -y
-```
+sudo apt-get install python-wstool python-catkin-tools ros-$ROS_DISTRO-cmake-modules libyaml-cpp-dev
+sudo apt-get install ros-$ROS_DISTRO-hector-slam ros-$ROS_DISTRO-map-server ros-$ROS_DISTRO-amcl ros-$ROS_DISTRO-rplidar-ros  ros-$ROS_DISTRO-laser-scan-matcher ros-$ROS_DISTRO-move-base ros-$ROS_DISTRO-costmap-2d ros-$ROS_DISTRO-dwa-local-planner ros-$ROS_DISTRO-global-planner ros-$ROS_DISTRO-teb-local-planner ros-$ROS_DISTRO-ackermann-msgs ros-$ROS_DISTRO-usb-cam ros-$ROS_DISTRO-mavros -y
+```kinetic
 
 **2. Install pigiod lib** [for this instruction](http://abyz.me.uk/rpi/pigpio/download.html)<br/>
 
