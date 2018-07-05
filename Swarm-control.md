@@ -26,7 +26,7 @@ Interaction with the server is shown in the diagram.
 
 
 
-![Diagramm](https://drive.google.com/uc?export=download&confirm=no_antivirus&id=11rOdjfEpeg2l320RWGWRVmmmZuiy_Hy4)
+![Diagramm](https://drive.google.com/uc?export=download&confirm=no_antivirus&id=1IIofzaoa8-VRQxlCP7BPaf1vLtmLUmV4)
 
 
 
