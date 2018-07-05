@@ -32,4 +32,4 @@ Interaction with the server is shown in the diagram.
 
 ## Install
 
-The first thing you should do is install python library: [rospy_websocker_client](https://github.com/GigaFlopsis/rospy_websocker_client)
+1. The first thing you should do is install python library: [rospy_websocker_client](https://github.com/GigaFlopsis/rospy_websocker_client)
