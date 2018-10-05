@@ -32,6 +32,7 @@ inputCapture.set(CAP_PROP_FRAME_HEIGHT, 720);
 cd ~/opencv-*
 mkdir build
 cd build
+cmake ..
 make
 sudo make install
 ```
