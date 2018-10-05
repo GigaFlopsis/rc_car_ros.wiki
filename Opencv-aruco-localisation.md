@@ -1,5 +1,6 @@
 ## 1. Install dependencies
-```
+
+``` bash
 sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get install build-essential cmake pkg-config
@@ -9,6 +10,8 @@ sudo apt-get install libxvidcore-dev libx264-dev
 sudo apt-get install libgtk-3-dev
 sudo apt-get install libatlas-base-dev gfortran
 sudo apt-get install python2.7-dev python3.5-dev
+sudo apt-get install ros-${ROS_DISTRO}-usb-cam
+sudo apt-get install ros-${ROS_DISTRO}-vision-opencv
 ```
 ## 2. Install Opencv
 
@@ -17,18 +20,23 @@ sudo apt-get install python2.7-dev python3.5-dev
 2. Unpack opencv*.zip (* means version of opencv)
 
 3. Edit configure camera resolution cam. 
+
 ```
 cd opencv*/samples/cpp/tutorial_code/calib3d/camera_calibration    
 ```
+
 To do this, add in **camera_calibration.cpp** two strings after view0.copyTo(result) 
 
 after **171 line** for 1280x720:
+
 ```
 inputCapture.set(CAP_PROP_FRAME_WIDTH, 1280);
 inputCapture.set(CAP_PROP_FRAME_HEIGHT, 720); 
 ```
+
 4. Compile opencv
-```
+
+``` bash
 cd ~/opencv-*
 mkdir build
 cd build
@@ -45,7 +53,6 @@ sudo make install
 8. adjust parameters of the chessboard in **default.xml** and numbers of snapshots
 
 [![IMAGE ALT TEXT](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYGJjHmasK7pOftszsZIqGeclcrDe6l0V-lceH2bFK3JHBGbZT)](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration?action=AttachFile&do=get&target=check-108.pdf "Calibration board")
-
     
    << for example w=7  h=6>>
 
@@ -53,11 +60,18 @@ sudo make install
 10. here you`ll get **out_camera_data.yml** for aruco_eye_ros
 
 
-## 4. Set up aruco
-11. apt-get install ros-kinetic-usb-cam - package for usb camera,to change resolution open usb_cam-test.launch:
+## 4. Install aruco_ros
+Download and install:<br>
+[aruco_eye](https://github.com/joselusl/aruco_eye)<br>
+[perception_msgs](https://github.com/joselusl/perception_msgs)<br>
+[robot_component_srvs](https://github.com/joselusl/robot_component_srvs)<br>
+
+## Set up .launch files
+
+In usb usb_cam package for usb camera,to change resolution open usb_cam-test.launch:
 Adjust **image_width** , **image_height** and **pixel_format**. I found for myself that **mjpeg** fastest format
 
- ```
+ ``` xml
 <launch>
 	 <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen" >
 	   <param name="video_device" value="/dev/video0" />
@@ -73,21 +87,25 @@ Adjust **image_width** , **image_height** and **pixel_format**. I found for myse
 	 </node>
    </launch>`
    ```
-12. Aruco_eye_ros also need [this](https://github.com/ros-perception/vision_opencv) ros package to work .
-[Aruco_eye_ros](https://github.com/joselusl/aruco_eye) compile ros package and then change topics in 
-   launch file **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch** and **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch** with topics provided by 
-   usb_cam (**usb_cam/launch/usb_cam-test.launch**)  in short set **arg name="camera_info_topic_name" default="/usb_cam/camera_info"** and **arg name="image_topic_name" default="/usb_cam/image_raw"**. Add path to calibration file in both 
-   launch files **(camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml)**. 
- 
-    It would be like this:
-     
-**aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch**
+2. In [Aruco_eye_ros](https://github.com/joselusl/aruco_eye) you  need to change params in 
+   launch files: <br>
+**aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch**<br> **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch** <br>
+
+**image_topic_name** to  **"/usb_cam/image_raw"** <br>
+**camera_info_topic_name** to **"/usb_cam/camera_info"** <br>
+**camera_calibration_file** to **{location to calibration file}.xml** <br>
+**aruco_eye/aruco_eye_ros/config/arUcoList.xml** adjust size of markers in meters. <br>
+
+
+
+<details>
+  <summary>It would be like this:(Click to expand)</summary>
     
-```
+``` xml
 <!-- Launcher: aruco_eye_ros -->
 <launch>
 	
-	<arg name="aruco_eye_ros_node_name" 	default="aruco_eye_ros_node" />
+<arg name="aruco_eye_ros_node_name" 	default="aruco_eye_ros_node" />
 
   <arg name="aruco_list_file" default="$(find aruco_eye_ros)/config/arUcoList.xml"/>
 
@@ -119,9 +137,11 @@ Adjust **image_width** , **image_height** and **pixel_format**. I found for myse
 
 </launch>
 ```
+
 **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch**
      
-```
+
+``` xml
 <!-- Launcher: aruco_eye_ros_display -->
 <launch>
 	
@@ -159,10 +179,8 @@ Adjust **image_width** , **image_height** and **pixel_format**. I found for myse
 
 </launch>
 ```
+</details>
 
-   Markers themselves located here :
-   **aruco_eye-master\aruco_lib\resources\ArucoMarkers\images**
-     In file **aruco_eye/aruco_eye_ros/config/arUcoList.xml** adjust size of markers in meters. 
 
 
 ## 5. Test run
