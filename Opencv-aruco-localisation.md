@@ -62,6 +62,7 @@ sudo make install
 
 ## 4. Install aruco_ros
 Download and install:<br>
+[pugixml](https://github.com/joselusl/pugixml)<br>
 [aruco_eye](https://github.com/joselusl/aruco_eye)<br>
 [perception_msgs](https://github.com/joselusl/perception_msgs)<br>
 [robot_component_srvs](https://github.com/joselusl/robot_component_srvs)<br>
