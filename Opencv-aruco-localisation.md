@@ -31,14 +31,22 @@ sudo make install
 ```
 
 ## 3. Calibrate on opencv
-Use this is expamle:  http://wiki.ros.org/camera_calibration
+Use this is example:  http://wiki.ros.org/camera_calibration
 
 ![IMAGE ALT TEXT](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYGJjHmasK7pOftszsZIqGeclcrDe6l0V-lceH2bFK3JHBGbZT)
 
 1. Run camera:
+
+In usb **usb_cam** package for usb camera,to change resolution open **usb_cam-test.launch**.<br>
+Adjust:<br>
+**image_width**<br>
+**image_height**<br>
+**pixel_format** (I found for myself that **mjpeg** fastest format)<br>
+
 ```
 roslaunch usb_cam usb_cam-test.launch
 ```
+
 
 2. Start camera calibrator:
 ```
@@ -61,121 +69,24 @@ Download and install:<br>
 [perception_msgs](https://github.com/joselusl/perception_msgs)<br>
 [robot_component_srvs](https://github.com/joselusl/robot_component_srvs)<br>
 
-## Set up .launch files
 
-In usb usb_cam package for usb camera,to change resolution open usb_cam-test.launch:
-Adjust **image_width** , **image_height** and **pixel_format**. I found for myself that **mjpeg** fastest format
-
- ``` xml
-<launch>
-	 <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen" >
-	   <param name="video_device" value="/dev/video0" />
-	   <param name="image_width" value="1280" />     
-	   <param name="image_height" value="720" />     
-	   <param name="pixel_format" value="yuyv" />  
-	   <param name="camera_frame_id" value="usb_cam" />
-	   <param name="io_method" value="mmap"/>
-	 </node>
-	 <node name="image_view" pkg="image_view" type="image_view" respawn="false" output="screen">
-	   <remap from="image" to="/usb_cam/image_raw"/>
-	   <param name="autosize" value="true" />
-	 </node>
-   </launch>`
-   ```
-2. In [Aruco_eye_ros](https://github.com/joselusl/aruco_eye) you  need to change params in 
+2. In [Aruco_eye_ros](https://github.com/joselusl/aruco_eye) you  need to change params in
    launch files: <br>
-**aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch**<br> **aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch** <br>
-
-**image_topic_name** to  **"/usb_cam/image_raw"** <br>
-**camera_info_topic_name** to **"/usb_cam/camera_info"** <br>
-**camera_calibration_file** to **{location to calibration file}.xml** <br>
-**aruco_eye/aruco_eye_ros/config/arUcoList.xml** adjust size of markers in meters. <br>
-
-
-
-<details>
-  <summary>It would be like this:(Click to expand)</summary>
-    
-``` xml
-<!-- Launcher: aruco_eye_ros -->
-<launch>
-	
-<arg name="aruco_eye_ros_node_name" 	default="aruco_eye_ros_node" />
-
-  <arg name="aruco_list_file" default="$(find aruco_eye_ros)/config/arUcoList.xml"/>
-
-  <!-- <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/camera.yml"/> -->
-  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>
-  <arg name="camera_info_topic_name" default="/usb_cam/camera_info"/>
-
-  <arg name="aruco_detector_frame_name" default="aruco_detector"/>
-  <arg name="aruco_marker_child_base_name" default="aruco_marker_"/>
-
-  <arg name="image_topic_name" 	default="/usb_cam/image_raw" />
-  <arg name="aruco_list_topic_name" 	default="aruco_eye/aruco_observation" />
-
-
-	<node name="$(arg aruco_eye_ros_node_name)" pkg="aruco_eye_ros" type="aruco_eye_ros_detector" output="screen">
-
-    <param name="aruco_list_file" value="$(arg aruco_list_file)" type="string"/>
-
-    <param name="camera_calibration_file" value="$(arg camera_calibration_file)" type="string"/>
-    <param name="camera_info_topic_name" value="$(arg camera_info_topic_name)" type="string"/>
-
-    <param name="aruco_detector_frame_name" value="$(arg aruco_detector_frame_name)" type="string"/>
-    <param name="aruco_marker_child_base_name" value="$(arg aruco_marker_child_base_name)" type="string"/>
-
-    <param name="image_topic_name" value="$(arg image_topic_name)" type="string"/>
-    <param name="aruco_list_topic_name" value="$(arg aruco_list_topic_name)" type="string"/>
-
-	</node>
-
-</launch>
-```
-
-**aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch**
-     
+ - aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_detector.launch<br> 
+ - aruco_eye/aruco_eye_ros/launch/aruco_eye_ros_display.launch <br>
 
 ``` xml
-<!-- Launcher: aruco_eye_ros_display -->
-<launch>
-	
-	<arg name="aruco_eye_ros_display_node_name" 	default="aruco_eye_ros_display_node" />
-
-  <arg name="flag_display_output_image" default="True"/>
-  <arg name="display_output_image_window_name" default="arUco_display_window"/>
-
-  <arg name="display_output_image_service_name" default="aruco_eye/enable_display_output_image"/>
-
-  <!-- <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/camera.yml"/> -->
-  <arg name="camera_calibration_file" default="$(find aruco_eye_ros)/config/out_camera_data.xml"/>
-  <arg name="camera_info_topic_name" default="usb_camera/camera_info"/>
-
-  <arg name="image_topic_name" 	default="usb_cam/image_raw" />
-  <arg name="output_image_topic_name" 	default="aruco_eye/aruco_observation_image/image_raw" />
-  <arg name="aruco_list_topic_name" 	default="aruco_eye/aruco_observation" />
-
-
-	<node name="$(arg aruco_eye_ros_display_node_name)" pkg="aruco_eye_ros" type="aruco_eye_ros_display" output="screen">
-
-    <param name="display_output_image_window_name" value="$(arg display_output_image_window_name)" type="string"/>    
-    <param name="flag_display_output_image" value="$(arg flag_display_output_image)" type="Boolean"/>
-
-    <param name="display_output_image_service_name" value="$(arg display_output_image_service_name)" type="string"/>  
-
-    <param name="camera_calibration_file" value="$(arg camera_calibration_file)" type="string"/>
-    <param name="camera_info_topic_name" value="$(arg camera_info_topic_name)" type="string"/>
-
-    <param name="image_topic_name" value="$(arg image_topic_name)" type="string"/>
-    <param name="output_image_topic_name" value="$(arg output_image_topic_name)" type="string"/>
-    <param name="aruco_list_topic_name" value="$(arg aruco_list_topic_name)" type="string"/>
-
-	</node>
-
-</launch>
+    <param name="image_topic_name" value="/usb_cam/image_raw" />
+    <param name="camera_info_topic_name" value="/usb_cam/camera_info" />
 ```
-</details>
 
+3. In **aruco_eye/aruco_eye_ros/config/arUcoList.xml** adjust size of markers in meters. <br>
+``` xml
+<arucoMarker>
+  <id>2</id>
+  <size>0.253</size>
+</arucoMarker>
+```
 
 
 ## 5. Test run
