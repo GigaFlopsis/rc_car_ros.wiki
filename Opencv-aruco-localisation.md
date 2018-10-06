@@ -15,26 +15,11 @@ sudo apt-get install ros-${ROS_DISTRO}-vision-opencv
 ```
 ## 2. Install Opencv
 
-1. Downloan the last version Opencv from [here](https://opencv.org/releases.html)
+1. Downloan the last version Opencv from [here](https://opencv.org/releases.html) (normal work is 3.4.1 ver.)
 
 2. Unpack opencv*.zip (* means version of opencv)
 
-3. Edit configure camera resolution cam. 
-
-```
-cd opencv*/samples/cpp/tutorial_code/calib3d/camera_calibration    
-```
-
-To do this, add in **camera_calibration.cpp** two strings after view0.copyTo(result) 
-
-after **171 line** for 1280x720:
-
-```
-inputCapture.set(CAP_PROP_FRAME_WIDTH, 1280);
-inputCapture.set(CAP_PROP_FRAME_HEIGHT, 720); 
-```
-
-4. Compile opencv
+3. Compile opencv
 
 ``` bash
 cd ~/opencv-*
@@ -50,7 +35,24 @@ Use this is expamle:  http://wiki.ros.org/camera_calibration
 
 ![IMAGE ALT TEXT](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYGJjHmasK7pOftszsZIqGeclcrDe6l0V-lceH2bFK3JHBGbZT)
 
+1. Run camera:
+```
+roslaunch usb_cam usb_cam-test.launch
+```
 
+2. Start camera calibrator:
+```
+rosrun camera_calibration cameracalibrator.py --size 8x6 --square 0.035 image:=/usb_cam/image_raw camera:=/usb_cam
+```
+where 
+--square= chessboard square size in meters.
+--size= chessboard size as NxM, counting interior corners (e.g. a standard chessboard is 7x7)
+
+3. After calibration, specify the path to .yaml with camera parameters in the 
+file **usb_cam/launch/usb_cam-test.launch**
+``` xml
+    <param name="camera_info_url" value="file:///camera_param.yaml" />
+```
 
 ## 4. Install aruco_ros
 Download and install:<br>
