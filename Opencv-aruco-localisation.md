@@ -96,3 +96,19 @@ roslaunch usb_cam usb_cam-test.launch                 # Launches usb_cam topics
 roslaunch aruco_eye_ros aruco_eye_ros_detector.launch # Launches aruco_detectors topics and publish pose of makers in topics
 roslaunch aruco_eye_ros aruco_eye_ros_display.launch  # Launches graphical visualization for coordinate frames in window
 ```
+
+# ERRORS
+
+### 1. **image_view** node does not show image
+This error appears s after you build your own opencv.<br>
+**solution**<br>
+compile Opencv with the following parameters:<br>
+
+``` bash
+ WITH_GSTREAMER                   ON
+ WITH_GTK                         OFF                                          
+ WITH_OPENGL                      ON                                           
+ WITH_QT                          ON                                           
+```
+You can setup this parameters through **> ccmake ..**
+
