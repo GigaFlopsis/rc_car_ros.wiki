@@ -26,6 +26,18 @@ cd ~/opencv-*
 mkdir build
 cd build
 cmake ..
+```
+
+compile Opencv with the following parameters:<br>
+
+``` bash
+ WITH_GSTREAMER                   ON
+ WITH_GTK                         OFF                                          
+ WITH_OPENGL                      ON                                           
+```
+You can setup this parameters through **> ccmake ..**
+
+```
 make
 sudo make install
 ```
@@ -64,10 +76,7 @@ file **usb_cam/launch/usb_cam-test.launch**
 
 ## 4. Install aruco_ros
 Download and install:<br>
-[pugixml](https://github.com/joselusl/pugixml)<br>
-[aruco_eye](https://github.com/joselusl/aruco_eye)<br>
-[perception_msgs](https://github.com/joselusl/perception_msgs)<br>
-[robot_component_srvs](https://github.com/joselusl/robot_component_srvs)<br>
+[aruco_eye](http://10.131.99.36/Other-projects/aruco_eye)<br>
 
 
 2. In [Aruco_eye_ros](https://github.com/joselusl/aruco_eye) you  need to change params in
@@ -97,18 +106,4 @@ roslaunch aruco_eye_ros aruco_eye_ros_detector.launch # Launches aruco_detectors
 roslaunch aruco_eye_ros aruco_eye_ros_display.launch  # Launches graphical visualization for coordinate frames in window
 ```
 
-# ERRORS
-
-### 1. **image_view** node does not show image
-This error appears s after you build your own opencv.<br>
-**solution**<br>
-compile Opencv with the following parameters:<br>
-
-``` bash
- WITH_GSTREAMER                   ON
- WITH_GTK                         OFF                                          
- WITH_OPENGL                      ON                                           
- WITH_QT                          ON                                           
-```
-You can setup this parameters through **> ccmake ..**
 
